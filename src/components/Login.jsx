@@ -1,27 +1,27 @@
 import { signInWithEmailAndPassword } from "firebase/auth";
 import React, { useState } from "react";
 import { auth } from "./firebase";
-import { toast } from "react-toastify";
+import { useNavigate } from "react-router-dom";
 
 function Login() {
   const [email, setEmail] = useState("");
   const [password, setPassword] = useState("");
+  const navigate = useNavigate(); 
 
+  // Login Handler
   const handleSubmit = async (e) => {
     e.preventDefault();
     try {
       await signInWithEmailAndPassword(auth, email, password);
-      toast.success("User logged in successfully!", { position: "top-center" });
-      window.location.href = "/profile";
+      navigate("/profile");
     } catch (error) {
       console.log(error.message);
-      toast.error(error.message, { position: "bottom-center" });
     }
   };
 
   return (
     <div className="min-h-screen flex items-center justify-center bg-gray-50 px-4">
-      <div className="w-full max-w-md bg-white rounded-2xl shadow-lg p-8">
+      <div className="bg-zinc-50 w-full max-w-md rounded-xl shadow border border-neutral-200 p-8">
         <h3 className="text-2xl font-semibold text-center text-gray-800 mb-6">
           Welcome Back to MyCar!
         </h3>
@@ -53,14 +53,14 @@ function Login() {
 
           <button
             type="submit"
-            className="w-full bg-blue-600 text-white py-2 rounded-lg font-medium hover:bg-blue-700 transition"
+            className="w-full mt-4 bg-stone-950 text-white py-2 rounded-lg font-medium hover:bg-stone-800 transition"
           >
             Log In
           </button>
 
           <p className="text-center text-gray-600 text-sm mt-4">
             New user?{" "}
-            <a href="/register" className="text-blue-600 hover:underline">
+            <a href="/Register" className="text-blue-600 hover:underline">
               Register here
             </a>
           </p>
